@@ -1,0 +1,52 @@
+<!-- upload.html -->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Upload photo</title>
+  <style>
+    body {
+      background-color: #121212;
+      color: white;
+      font-family: Arial;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .upload-box {
+      background-color: #1e1e1e;
+      padding: 30px;
+      border-radius: 12px;
+    }
+
+    input, button {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+    }
+
+    button {
+      background-color:  #ff6b00;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="upload-box">
+    <h2>Upload New photo</h2>
+    <form action="UploadServlet" method="post" enctype="multipart/form-data">
+     
+      <input type="text" name="artist" placeholder="photo" required />
+      
+      <input type="file" name="cover" accept=".jpg,.jpeg,.png" required />
+      <button type="submit">Upload</button>
+    </form>
+  </div>
+</body>
+</html>

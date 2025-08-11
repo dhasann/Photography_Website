@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Contact - RM Photography</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #f4f5f7;
+      font-family: Arial, sans-serif;
+    }
+
+    .header {
+      text-align: center;
+      padding: 20px;
+      background-color: #fff;
+    }
+
+    .header h1 {
+      color: black;
+      font-size: 3rem;
+      margin: 0;
+      font-family: 'Segoe Script', cursive;
+    }
+
+    .header h3 {
+      font-family: 'Segoe Script', cursive;
+      margin-top: 0;
+      color: black;
+    }
+
+    .nav {
+      text-align: right;
+      padding: 10px 50px;
+      background-color: #fdfdfd;
+      font-style: italic;
+    }
+
+    .nav a {
+      margin: 0 10px;
+      text-decoration: none;
+      font-size: 1rem;
+      color: #333;
+    }
+
+    .nav a:hover {
+      text-decoration: underline;
+    }
+
+    .nav .btn-register {
+      padding: 6px 14px;
+      font-size: 14px;
+      color: white;
+      background-color: #d95834;
+      border: none;
+      border-radius: 20px;
+      box-shadow: 0 6px 10px rgb(217 88 52 / 0.4);
+      cursor: pointer;
+    }
+
+    .nav .btn-register:hover {
+      background-color: #bf4a2b;
+    }
+
+    .contact-section {
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 30px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .contact-section h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .contact-section label {
+      display: block;
+      margin-bottom: 5px;
+      color: #333;
+    }
+
+    .contact-section input,
+    .contact-section textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    .contact-section button {
+      display: block;
+      width: 100%;
+      background-color: #d95834;
+      color: #fff;
+      border: none;
+      padding: 12px;
+      font-size: 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      box-shadow: 0 6px 10px rgb(217 88 52 / 0.4);
+    }
+
+    .contact-section button:hover {
+      background-color: #bf4a2b;
+    }
+
+    .contact-info {
+      text-align: center;
+      margin-top: 30px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>𝓡𝓜</h1>
+    <h3>𝓹𝓱𝓸𝓽𝓸𝓰𝓻𝓪𝓹𝓱𝔂</h3>
+  </div>
+
+  <div class="nav">
+    <a href="index.html">Home</a> |
+    <a href="marriage.html">About</a> |
+    <a href="index.html#services">Services</a> |
+    <a href="contact.html">Contact</a> |
+    <a href="sign.html"><button class="btn-register">Register</button></a>
+  </div>
+
+  <div class="contact-section">
+    <h2>Contact Us</h2>
+    <form>
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" placeholder="Your name" required>
+
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" placeholder="@gmail.com" required>
+
+      <label for="message">Your Message</label>
+      <textarea id="message" name="message" rows="5" placeholder="Write your message..." required></textarea>
+
+      <button type="submit">Send Message</button>
+    </form>
+
+    <div class="contact-info">
+      <p>📞 Phone: +91 9952931809</p>
+      <p>📧 Email: rmphotography@example.com</p>
+      <p>📍 Location: Chennai, Tamil Nadu, India</p>
+    </div>
+  </div>
+  <script>
+    document.querySelector("form").addEventListener("submit", function(event) {
+      event.preventDefault();
+      alert("✅ Your message has been sent successfully!");
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>

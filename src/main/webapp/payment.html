@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>RM Photography - Payment</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: beige;
+      margin: 0;
+      padding: 0;
+    }
+
+    center {
+      margin-top: 50px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      color: aqua;
+      margin: 0;
+    }
+
+    h3 {
+      margin: 0;
+      color: #333;
+      font-style: italic;
+    }
+
+    .paymentcontainer {
+      background-color: white;
+      padding: 25px;
+      border-radius: 10px;
+      width: fit-content;
+      margin-top: 20px;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+    }
+
+    label {
+      font-weight: bold;
+      margin-top: 10px;
+      display: block;
+      color: #444;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+
+    button {
+      margin-top: 25px;
+      width: 100%;
+      padding: 12px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0069d9;
+    }
+  </style>
+</head>
+
+<body>
+  <center>
+    <table style="font-size: xx-large;">
+      <tr>
+        <td>
+          <h1>𝓡𝓜</h1>
+        </td>
+        <td>
+          <h3>𝓹𝓱𝓸𝓽𝓸𝓰𝓻𝓪𝓹𝓱𝔂</h3>
+        </td>
+      </tr>
+    </table>
+
+    <form action="PaymentServlet" method="post">
+      <div class="paymentcontainer">
+        <h2 style="text-align:center; color:#333;">Payment Details</h2>
+        <table>
+          <tr>
+            <td>
+              <label for="name">Name on Card</label>
+            </td>
+            <td>
+              <input type="text" id="name" name="name" required />
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <label for="event">Event</label>
+            </td>
+            <td>
+              <input type="text" id="event" name="event" readonly />
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <label for="amount">Amount</label>
+            </td>
+            <td>
+              <input type="text" id="amount" name="amount" readonly />
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <label for="card-number">Card Number</label>
+            </td>
+            <td>
+              <input type="text" id="card-number" name="card-number" placeholder="1234 5678 9012 3456" required />
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <label for="expiry">Expiry Date</label>
+            </td>
+            <td>
+              <input type="text" id="expiry" name="expiry" placeholder="MM/YY" required />
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <label for="cvv">CVV</label>
+            </td>
+            <td>
+              <input type="text" id="cvv" name="cvv" placeholder="123" required />
+            </td>
+          </tr>
+        </table>
+        <button type="submit">Pay Now</button>
+      </div>
+    </form>
+  </center>
+
+  <script>
+    // Fill name, event, and amount from localStorage
+    document.getElementById("name").value = localStorage.getItem("userName") || "";
+    document.getElementById("event").value = localStorage.getItem("eventName") || "Prewedding";
+    document.getElementById("amount").value = localStorage.getItem("eventAmount") || "5000";
+  </script>
+</body>
+
+</html>

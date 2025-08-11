@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Booking Summary - RM Photography</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #fdfcfb, #e2d1c3);
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .summary-box {
+      background: white;
+      padding: 30px 40px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+      max-width: 500px;
+      width: 100%;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .summary-item {
+      margin: 15px 0;
+      font-size: 1.1rem;
+      color: #444;
+    }
+
+    .btn-confirm {
+      display: block;
+      margin: 30px auto 0;
+      padding: 12px 30px;
+      font-size: 1.1rem;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn-confirm:hover {
+      background-color: #0056b3;
+    }
+
+    .popup {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      height: 100%;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .popup-content {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+    }
+
+    .popup-content h3 {
+      margin-bottom: 20px;
+    }
+
+    .popup-content button {
+      padding: 10px 20px;
+      font-size: 1rem;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .popup-content button:hover {
+      background-color: #218838;
+    }
+  </style>
+</head>
+<body>
+  <div class="summary-box">
+    <h2>Booking Summary</h2>
+    <div class="summary-item"><strong>Event:</strong> <span id="eventName"></span></div>
+    <div class="summary-item"><strong>Amount:</strong> ₹<span id="eventAmount"></span></div>
+    <div class="summary-item"><strong>Date & Time:</strong> <span id="eventDatetime"></span></div>
+    <div class="summary-item"><strong>Location:</strong> <span id="eventLocation"></span></div>
+    <div class="summary-item"><strong>Name:</strong> <span id="userName"></span></div>
+    <div class="summary-item"><strong>Email:</strong> <span id="userEmail"></span></div>
+    <div class="summary-item"><strong>Phone:</strong> <span id="userPhone"></span></div>
+
+    <button class="btn-confirm" onclick="showPopup()">Confirm & Proceed to Pay</button>
+  </div>
+
+  <!-- Popup -->
+  <div class="popup" id="popup">
+    <div class="popup-content">
+      <h3>Are you sure to proceed to payment?</h3>
+      <button onclick="goToPayment()">Yes, Proceed</button>
+    </div>
+  </div>
+
+  <script>
+    // Load data from localStorage
+    document.getElementById("eventName").textContent = localStorage.getItem("eventName");
+    document.getElementById("eventAmount").textContent = localStorage.getItem("eventAmount");
+    document.getElementById("eventDatetime").textContent = localStorage.getItem("eventDatetime");
+    document.getElementById("eventLocation").textContent = localStorage.getItem("eventLocation");
+
+    document.getElementById("userName").textContent = localStorage.getItem("userName");
+    document.getElementById("userEmail").textContent = localStorage.getItem("userEmail");
+    document.getElementById("userPhone").textContent = localStorage.getItem("userPhone");
+
+    function showPopup() {
+      document.getElementById("popup").style.display = "flex";
+    }
+
+    function goToPayment() {
+      window.location.href = "payment.html";
+    }
+  </script>
+</body>
+</html>
